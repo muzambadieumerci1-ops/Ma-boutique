@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>MA BOUTIQUE</title>
+    <title>FifiBusiness</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-/* Style de MA BOUTIQUE : bleu et jaune */
+/* Style de FifiBusiness : bleu et jaune */
 body {
     margin: 0;
     background: #f7f7f7;
@@ -102,15 +102,24 @@ img:hover { transform: rotate(10deg); }
 .texte .prix { margin: 4px 0 6px; }
 .texte .ajout { width: auto; padding: 8px 14px; }
 
+.grande { width: 100%; height: 280px; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #fff; }
+.grande img, .vig img { width: 100%; height: 100%; padding: 0; border-radius: 0; transition: none; object-fit: contain !important; }
+.grande img:hover, .vig img:hover { transform: none; }
+.vignettes { display: flex; gap: 8px; margin: 10px 0; overflow-x: auto; }
+.vig { width: 64px; height: 64px; flex: none; border: 2px solid #e5e7eb; border-radius: 8px; background: #fff; padding: 0; overflow: hidden; }
+.vig.actif { border-color: #facc15; }
+.fenetre .texte { margin-top: 10px; }
+
 .client input { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #e5e7eb; border-radius: 8px; font: inherit; font-size: .9rem; }
-.commander:disabled { opacity: .6; }
+.commander:disabled { opacity: .5; cursor: not-allowed; }
+.aide { margin-top: 8px; font-size: .8rem; color: #6b7280; }
 </style>
 </head>
 <body>
 <div class="page">
 
     <header class="header">
-        <h1>🛍️ MA BOUTIQUE</h1>
+        <h1>🛍️ FifiBusiness</h1>
         <div class="icones">
             <span class="cartIcone">🛒<span class="badge" id="badge">0</span></span>
             <span>👤</span>
@@ -118,8 +127,8 @@ img:hover { transform: rotate(10deg); }
     </header>
 
     <section class="hero">
-        <h2>Vente de vêtements<span>de bonne qualité</span></h2>
-        <p>Polos, robes, chapeaux, baskets, chaussettes et lunettes.</p>
+        <h2>Vente de chaussures<span>de bonne qualité</span></h2>
+        <p>Chaussures pour femmes, baskets, sandales, mocassins et bottes.</p>
     </section>
 
     <div class="layout">
@@ -134,23 +143,24 @@ img:hover { transform: rotate(10deg); }
                 <div class="total">Total :</div>
                 <div class="montant"><span id="total">0</span> $</div>
                 <div class="client">
-                    <input id="nom" placeholder="Votre nom" autocomplete="name">
-                    <input id="telephone" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel">
-                    <input id="adresse" placeholder="Adresse de livraison (facultatif)" autocomplete="street-address">
+                    <input id="nom" placeholder="Votre nom *" autocomplete="name">
+                    <input id="telephone" type="tel" placeholder="Votre téléphone *" autocomplete="tel">
+                    <input id="adresse" placeholder="Votre adresse de livraison *" autocomplete="street-address">
                 </div>
-                <button class="commander" id="btnCommander" onclick="commander()">Commander sur WhatsApp</button>
+                <button class="commander" id="btnCommander" onclick="commander()" disabled>Commander sur WhatsApp</button>
+                <div class="aide" id="aide">Remplissez votre nom, téléphone et adresse pour pouvoir commander.</div>
                 <div id="message"></div>
             </div>
 
             <div class="adresse">
                 <h3>Notre adresse</h3>
-                <p>Nous sommes sur l’avenue Mokaria n°16bis,<br>Q/Yolo-Sud, C/Kalamu</p>
-                <p>Référence : terrain Enkankar, avenue Gowa, route de Kimwenza</p>
+                <p>Nous sommes sur l’avenue Kikwiti,<br>quartier Yolo-Sud, commune de Kalamu</p>
+                <p>Référence : route Kimwenza, juste à l’entrée de l’avenue</p>
             </div>
         </aside>
     </div>
 
-    <footer class="pied"><a href="http://MABOUTIQUE.com">site</a></footer>
+    <footer class="pied"><strong>FifiBusiness</strong> · Merci de votre confiance 💙</footer>
 </div>
 
 <div class="fond" id="fond" onclick="if (event.target === this) fermer()">
@@ -165,44 +175,66 @@ img:hover { transform: rotate(10deg); }
 // Les produits. Le premier "article" de chaque produit est celui de la page d'accueil,
 // les autres viennent de tes pages "cliquer ici" (polo.html, ROBE.html, basket.html...)
 const produits = [
-    { id: "polo", nom: "Polo", cat: "Vêtements", populaire: true, articles: [
-        { id: "polo",   nom: "Polo gris",  image: "polo.jpg",   prix: 10 },
-        { id: "tshirt", nom: "Polo noir",  image: "tshirt.jpg", prix: 7 }
+    // prix en dollars
+    { id: "femmes", nom: "Chaussures pour femmes", cat: "Femmes", articles: [
+        { id: "femme-sandale-argent1", nom: "Sandale argentée", image: "femme-sandale-argent.jpg", prix: 25 },
+        { id: "femme-mocassin-argent1", nom: "Mocassin argenté à strass", image: "femme-mocassin-argent.jpg", prix: 25 },
+        { id: "femme-mocassin-bleu1", nom: "Mocassin bleu à chaîne dorée", image: "femme-mocassin-bleu.jpg", prix: 25 },
+        { id: "femme-mocassin-noir1", nom: "Mocassin noir", image: "femme-mocassin-noir.jpg", prix: 25 },
+        { id: "femme-ballerine-rouge1", nom: "Ballerine rouge", image: "femme-ballerine-rouge.jpg", prix: 25 },
+        { id: "femme-ballerine-noire1", nom: "Ballerine noire tricot", image: "femme-ballerine-noire.jpg", prix: 25 },
+        { id: "femme-ballerine-noeud1", nom: "Ballerine noire à nœud", image: "femme-ballerine-noeud.jpg", prix: 25 }
     ] },
-    { id: "robes", nom: "Robes", cat: "Vêtements", articles: [
-        { id: "robe1",     nom: "Robe en satin noir", image: "robe1.jpg",     prix: 10 },
-        { id: "robe2",     nom: "Robe rose",          image: "robe2.jpg",     prix: 10 },
-        { id: "roberouge", nom: "Robe rouge",         image: "roberouge.jpg", prix: 10 },
-        { id: "kit",       nom: "Kit de nuit léopard", image: "kit.jpg",  prix: 25,
-          description: "Un kit de vêtements de nuit à la couleur du léopard :",
-          liste: ["Robe de nuit", "Une paire de bouche", "Un singlet et une culotte"] },
-        { id: "robe3",     nom: "Robe fleurie",       image: "robe3.jpg",     prix: 9 }
+    { id: "basket", nom: "Basket", cat: "Baskets", articles: [
+        { id: "basket-blanche1", nom: "Basket blanche", image: "basket-blanche.jpg", prix: 25 },
+        { id: "basket-bleue1", nom: "Basket bleue", image: "basket-bleue.jpg", prix: 25 },
+        { id: "basket-carreaux1", nom: "Basket à carreaux", image: "basket-carreaux.jpg", prix: 25 },
+        { id: "basket-blanche-marine1", nom: "Basket blanche et bleu marine", image: "basket-blanche-marine.jpg", prix: 25 },
+        { id: "basket-noire-blanche1", nom: "Basket noire et blanche", image: "basket-noire-blanche.jpg", prix: 25 },
+        { id: "basket-noire-semelle-blanche1", nom: "Basket noire semelle blanche", image: "basket-noire-semelle-blanche.jpg", prix: 25 },
+        { id: "basket-noire-sport1", nom: "Basket noire sport", image: "basket-noire-sport.jpg", prix: 25 },
+        { id: "basket-noire-relief1", nom: "Basket noire intégrale", image: "basket-noire-relief.jpg", prix: 25 },
+        { id: "basket-grise1", nom: "Basket grise", image: "basket-grise.jpg", prix: 25 },
+        { id: "basket-noire-rouge1", nom: "Basket noire détail rouge", image: "basket-noire-rouge.jpg", prix: 25 },
+        { id: "basket-noire-plateforme1", nom: "Basket noire plateforme beige", image: "basket-noire-plateforme.jpg", prix: 25 }
     ] },
-    { id: "chapeaux", nom: "Chapeaux", cat: "Accessoires", articles: [
-        { id: "chapeau", nom: "Chapeau", image: "chapeau.jpg", prix: 5, description: "Modèle homme" }
+    { id: "mocassins", nom: "Chaussures mocassins", cat: "Mocassins", articles: [
+        { id: "mocassin-011", nom: "Mocassin gris", image: "mocassin-01.jpg", prix: 25 },
+        { id: "mocassin-021", nom: "Mocassin noir cuir", image: "mocassin-02.jpg", prix: 25 },
+        { id: "mocassin-031", nom: "Mocassin bleu ciel", image: "mocassin-03.jpg", prix: 25 },
+        { id: "mocassin-041", nom: "Mocassin noir texturé", image: "mocassin-04.jpg", prix: 25 },
+        { id: "mocassin-051", nom: "Mocassin noir à motifs", image: "mocassin-05.jpg", prix: 25 },
+        { id: "mocassin-061", nom: "Mocassin marron et bleu-gris", image: "mocassin-06.jpg", prix: 25 },
+        { id: "mocassin-071", nom: "Mocassin bleu tressé", image: "mocassin-07.jpg", prix: 25 },
+        { id: "mocassin-081", nom: "Mocassin noir ajouré à scratch", image: "mocassin-08.jpg", prix: 25 },
+        { id: "mocassin-091", nom: "Mocassin bleu marine", image: "mocassin-09.jpg", prix: 25 },
+        { id: "mocassin-101", nom: "Mocassin noir perforé", image: "mocassin-10.jpg", prix: 25 },
+        { id: "mocassin-111", nom: "Mocassin marron clair gravé", image: "mocassin-11.jpg", prix: 25 },
+        { id: "mocassin-121", nom: "Mocassin marron foncé à scratch", image: "mocassin-12.jpg", prix: 25 },
+        { id: "mocassin-131", nom: "Mocassin jaune moutarde perforé", image: "mocassin-13.jpg", prix: 25 },
+        { id: "mocassin-141", nom: "Mocassin marron tressé", image: "mocassin-14.jpg", prix: 25 },
+        { id: "mocassin-151", nom: "Mocassin bleu semelle beige", image: "mocassin-15.jpg", prix: 25 },
+        { id: "mocassin-161", nom: "Mocassin orange perforé", image: "mocassin-16.jpg", prix: 25 },
+        { id: "mocassin-171", nom: "Mocassin camel à scratch", image: "mocassin-17.jpg", prix: 25 },
+        { id: "mocassin-181", nom: "Mocassin beige à scratch", image: "mocassin-18.jpg", prix: 25 },
+        { id: "mocassin-191", nom: "Mocassin jaune et bleu", image: "mocassin-19.jpg", prix: 25 },
+        { id: "mocassin-201", nom: "Mocassin noir gravé", image: "mocassin-20.jpg", prix: 25 }
     ] },
-    { id: "baskets", nom: "Baskets", cat: "Chaussures", articles: [
-        { id: "airforce", nom: "Air Force blanche", image: "airforce.jpg", prix: 25 },
-        { id: "basket2",  nom: "Basket montante noire", image: "basket2.jpg", prix: 30, ajuster: "contain" },
-        { id: "basket3",  nom: "Basket grise",          image: "basket3.jpg",  prix: 30, ajuster: "contain" },
-        { id: "basket1",  nom: "Basket bleu marine",    image: "basket1.jpg",  prix: 30, ajuster: "contain" },
-        { id: "basket0",  nom: "Basket bleue et orange", image: "basket0.jpg",  prix: 30, ajuster: "contain" }
+    { id: "sandales-homme", nom: "Babouches et sandales pour homme", cat: "Sandales", articles: [
+        { id: "sandale-homme-011", nom: "Sandale grise à scratch", image: "sandale-homme-01.jpg", prix: 25 },
+        { id: "sandale-homme-021", nom: "Sandale à motifs", image: "sandale-homme-02.jpg", prix: 25 },
+        { id: "sandale-homme-031", nom: "Sandale camel semelle épaisse", image: "sandale-homme-03.jpg", prix: 25 },
+        { id: "sandale-homme-041", nom: "Sandale jaune à scratch", image: "sandale-homme-04.jpg", prix: 25 },
+        { id: "sandale-homme-051", nom: "Babouche cuir marron à boucle", image: "sandale-homme-05.jpg", prix: 25 },
+        { id: "sandale-homme-061", nom: "Sandale marron croisée", image: "sandale-homme-06.jpg", prix: 25 },
+        { id: "sandale-homme-071", nom: "Babouche marron foncé à doubles boucles", image: "sandale-homme-07.jpg", prix: 25 },
+        { id: "sandale-homme-081", nom: "Babouche grise", image: "sandale-homme-08.jpg", prix: 25 }
     ] },
-    { id: "chaussettes", nom: "Chaussettes", cat: "Vêtements", articles: [
-        { id: "chaussettes", nom: "Chaussettes", image: "chaussettes.jpg", prix: 2 }
+    { id: "bottes", nom: "Bottes", cat: "Bottes", articles: [
+        { id: "botte-011", nom: "Botte cuir marron", image: "botte-01.jpg", prix: 25 }
     ] },
-    { id: "lunettes", nom: "Lunettes", cat: "Accessoires", articles: [
-        { id: "lunette1", nom: "Lunettes écaille",             image: "lunette1.jpg", prix: 10, ajuster: "contain" },
-        { id: "lunette2", nom: "Lunettes noires",              image: "lunette2.jpg", prix: 10, ajuster: "contain" },
-        { id: "lunette3", nom: "Lunettes de soleil noires",    image: "lunette3.jpg", prix: 10 },
-        { id: "lunette4", nom: "Lunettes bleu nuit",           image: "lunette4.jpg", prix: 10 },
-        { id: "lunette5", nom: "Lunettes dorées, détail",      image: "lunette5.jpg", prix: 10 },
-        { id: "lunette6", nom: "Lunettes dorées, vue arrière", image: "lunette6.jpg", prix: 10 },
-        { id: "lunette7", nom: "Lunettes dorées verres bleus", image: "lunette7.jpg", prix: 10 },
-        { id: "lunette8", nom: "Lunettes dorées verres noirs", image: "lunette8.jpg", prix: 10 }
-    ] }
 ];
-const categories = ["Tout", "Vêtements", "Chaussures", "Accessoires"];
+const categories = ["Tout", "Femmes", "Baskets", "Sandales", "Mocassins", "Bottes"];
 
 // Tous les articles dans une seule liste (pratique pour le panier)
 const articles = [];
@@ -245,28 +277,43 @@ function afficherProduits() {
             <button class="voir" onclick="voir('${p.id}')">Voir les détails</button>
         </div>`;
     }
-    document.getElementById("produits").innerHTML = html;
+    document.getElementById("produits").innerHTML = html || '<p class="vide">Aucun article pour le moment.</p>';
 }
 
 // Fenêtre "Voir les détails" (remplace les pages polo.html, ROBE.html, basket.html...)
+let detailP = null, detailI = 0;
+
 function voir(idProduit) {
-    const p = produits.find(x => x.id === idProduit);
-    let html = "";
-    for (const a of p.articles) {
-        html += `<div class="article">
-            <div class="vignette">${photo(a)}</div>
-            <div class="texte">
-                <strong>${a.nom}</strong>
-                ${a.description ? `<p>${a.description}</p>` : ""}
-                ${a.liste ? `<ul>${a.liste.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
-                <div class="prix">${a.prix} $</div>
-                <button class="ajout" onclick="ajouterDetail(this, '${a.id}')">🛒 Ajouter</button>
-            </div>
-        </div>`;
+    detailP = produits.find(x => x.id === idProduit);
+    detailI = 0;
+    afficherDetail();
+    document.getElementById("fond").classList.add("ouvert");
+}
+
+function choisirArticle(i) {
+    detailI = i;
+    afficherDetail();
+}
+
+function afficherDetail() {
+    const p = detailP, a = p.articles[detailI];
+    let vignettes = "";
+    if (p.articles.length > 1) {
+        vignettes = '<div class="vignettes">' + p.articles.map((x, i) =>
+            `<button class="vig ${i === detailI ? "actif" : ""}" onclick="choisirArticle(${i})">${photo(x)}</button>`
+        ).join("") + '</div>';
     }
     document.getElementById("detailTitre").textContent = p.nom;
-    document.getElementById("detailCorps").innerHTML = html;
-    document.getElementById("fond").classList.add("ouvert");
+    document.getElementById("detailCorps").innerHTML = `
+        <div class="grande">${photo(a)}</div>
+        ${vignettes}
+        <div class="texte">
+            <strong>${a.nom}</strong>
+            ${a.description ? `<p>${a.description}</p>` : ""}
+            ${a.liste ? `<ul>${a.liste.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
+            <div class="prix">${a.prix} $</div>
+            <button class="ajout" onclick="ajouterDetail(this, '${a.id}')">🛒 Ajouter</button>
+        </div>`;
 }
 
 function ajouterDetail(bouton, id) {
@@ -292,7 +339,7 @@ function supprimer(id) {
 
 // Numéro WhatsApp de la boutique : indicatif du pays + numéro, sans + ni espaces (ex : "243812345678")
 // Si tu le laisses vide, WhatsApp demande au client de choisir lui-même le contact.
-const NUMERO_WHATSAPP = "243899959302";
+const NUMERO_WHATSAPP = "243840318648";
 
 function commander() {
     const msg = document.getElementById("message");
@@ -304,13 +351,13 @@ function commander() {
         msg.textContent = "Votre panier est vide.";
         return;
     }
-    if (!nom) {
-        msg.textContent = "Entrez votre nom pour commander.";
+    if (!nom || !telephone || !adresse) {
+        msg.textContent = "Remplissez votre nom, téléphone et adresse pour commander.";
         return;
     }
 
     // On écrit la commande en texte, prête à envoyer
-    let texte = "Bonjour, je voudrais commander chez MA BOUTIQUE :\n\n";
+    let texte = "Bonjour, je voudrais commander chez FifiBusiness :\n\n";
     let total = 0;
     for (const a of articles) {
         const q = panier[a.id];
@@ -349,9 +396,18 @@ function majPanier() {
     try { localStorage.setItem("panier_v2", JSON.stringify(panier)); } catch (e) {}
 }
 
+function verifierCoordonnees() {
+    const ok = ["nom", "telephone", "adresse"].every(id => document.getElementById(id).value.trim() !== "");
+    document.getElementById("btnCommander").disabled = !ok;
+    document.getElementById("aide").style.display = ok ? "none" : "block";
+    if (ok) document.getElementById("message").textContent = "";
+}
+["nom", "telephone", "adresse"].forEach(id => document.getElementById(id).addEventListener("input", verifierCoordonnees));
+
 afficherFiltres();
 afficherProduits();
 majPanier();
+verifierCoordonnees();
 </script>
 </body>
 </html>
